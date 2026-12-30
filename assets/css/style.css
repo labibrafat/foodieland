@@ -402,37 +402,102 @@ img {
   transform: translateY(-2px);
 }
 
-/* Home Hero / Featured Recipe
-   ========================================================================== */
+/* Home Hero Carousel */
 .fl-hero-section {
   position: relative;
-  padding-block: 2.5rem 3rem;
+  padding-block: 2.5rem 2.5rem;
 }
 
-/* Side carousel peek strips from Figma (Rectangle 5 & Rectangle 6) */
-@media (min-width: 1420px) {
-  .fl-hero-section::before,
-  .fl-hero-section::after {
-    content: "";
-    position: absolute;
-    top: 60px;
-    width: 40px;
-    height: 600px;
-    background-color: var(--fl-cyan-soft);
-    pointer-events: none;
+.fl-hero-controls {
+  position: absolute;
+  inset-inline: max(0.5rem, calc((100% - 1344px) / 2));
+  top: 50%;
+  transform: translateY(-70%);
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.fl-hero-nav {
+  pointer-events: auto;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  background-color: rgba(255, 255, 255, 0.94);
+  color: var(--fl-black);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.fl-hero-nav:hover {
+  background-color: var(--fl-black);
+  color: var(--fl-white);
+  transform: scale(1.06);
+}
+
+.fl-hero-nav:focus-visible {
+  outline: 3px solid var(--fl-accent);
+  outline-offset: 2px;
+}
+
+.fl-hero-track {
+  display: flex;
+  gap: 1rem;
+  padding-inline: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  touch-action: manipulation;
+  scrollbar-width: none;
+}
+
+.fl-hero-track::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fl-hero-track {
+    scroll-behavior: smooth;
   }
-  .fl-hero-section::before {
-    left: 0;
-    border-radius: 0 30px 30px 0;
+}
+
+.fl-hero-track:focus-visible {
+  outline: 3px solid var(--fl-accent);
+  outline-offset: 4px;
+}
+
+@media (min-width: 768px) {
+  .fl-hero-track {
+    gap: 24px;
+    padding-inline: max(1.5rem, calc((100% - 1280px) / 2));
   }
-  .fl-hero-section::after {
-    right: 0;
-    border-radius: 30px 0 0 30px;
+}
+
+@media (min-width: 1200px) {
+  .fl-hero-track {
+    gap: 40px;
   }
+}
+
+.fl-hero-track > :first-child {
+  order: clamp(0, var(--current) - (var(--children-count, sibling-count()) - 3), 1);
+}
+
+.fl-hero-track > :last-child {
+  order: calc(-1 * clamp(0, 2 - var(--current), 1));
 }
 
 .fl-hero-card {
   position: relative;
+  flex: 0 0 min(1280px, 100%);
+  scroll-snap-align: center;
   border-radius: 32px;
   overflow: hidden;
   background-color: var(--fl-cyan);
@@ -443,8 +508,52 @@ img {
     border-radius: 50px;
     min-height: 640px;
     display: grid;
-    grid-template-columns: 620fr 660fr; /* Exact 620px / 660px Figma split */
+    grid-template-columns: 620fr 660fr;
   }
+}
+
+.fl-hero-markers {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 1.25rem;
+}
+
+.fl-hero-markers button {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fl-hero-markers button::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background-color: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(0, 0, 0, 0.35);
+  transition: width 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.fl-hero-markers button[aria-current="true"]::before {
+  width: 24px;
+  background-color: var(--fl-black);
+  border-color: var(--fl-black);
+}
+
+.fl-hero-markers button:focus-visible {
+  outline: 2px solid var(--fl-accent);
+  outline-offset: 2px;
+  border-radius: 999px;
 }
 
 .fl-hero-content {
