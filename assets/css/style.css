@@ -1,0 +1,1900 @@
+/* ==========================================================================
+   Foodieland. — Custom Design System & Bootstrap 5 Theme
+   Matches Flowbase Cooking Template Figma Design (1440px Desktop / 1280px Grid)
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Lobster';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../vendor/fonts/lobster-400.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../vendor/fonts/inter-400.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../vendor/fonts/inter-500.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../vendor/fonts/inter-500-italic.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../vendor/fonts/inter-600.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../vendor/fonts/inter-700.woff2') format('woff2');
+}
+
+:root {
+  --fl-cyan: #e7fafe;
+  --fl-cyan-soft: #e7f9fd;
+  --fl-black: #000000;
+  --fl-white: #ffffff;
+  --fl-text: #000000;
+  --fl-text-muted: rgba(0, 0, 0, 0.6);
+  --fl-text-subtle: rgba(0, 0, 0, 0.4);
+  --fl-border: rgba(0, 0, 0, 0.1);
+  --fl-pill-bg: rgba(0, 0, 0, 0.05);
+  --fl-brand-dot: #ff7426;
+  --fl-footer-accent: #ff7967;
+  --fl-heart-active: #ff6363;
+  --fl-heart-inactive: #dbe2e5;
+  --fl-ad-start: #357355;
+  --fl-ad-end: #1d483b;
+  --fl-error: #d93025;
+  --fl-error-bg: #fce8e6;
+  --fl-success: #188038;
+  --fl-success-bg: #e6f4ea;
+  --fl-font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --fl-font-display: 'Lobster', Georgia, cursive;
+}
+
+/* Base & Accessibility
+   ========================================================================== */
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  font-family: var(--fl-font-sans);
+  color: var(--fl-text);
+  background-color: var(--fl-white);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 2000;
+  padding: 0.75rem 1.25rem;
+  background: var(--fl-black);
+  color: var(--fl-white);
+  border-radius: 0.75rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+  color: var(--fl-white);
+}
+
+:focus-visible {
+  outline: 2px solid var(--fl-brand-dot);
+  outline-offset: 3px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Container & 1280px Figma Grid (40px gutter on desktop)
+   ========================================================================== */
+.container-fl {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 576px) {
+  .container-fl { max-width: 540px; }
+}
+@media (min-width: 768px) {
+  .container-fl { max-width: 720px; }
+}
+@media (min-width: 992px) {
+  .container-fl { max-width: 960px; }
+}
+@media (min-width: 1200px) {
+  .container-fl { max-width: 1180px; }
+}
+@media (min-width: 1360px) {
+  .container-fl {
+    max-width: 1320px; /* 1320 - 40px inline padding = 1280px exact Figma width */
+    padding-inline: 20px;
+  }
+}
+
+.row-fl {
+  --bs-gutter-x: 1.5rem;
+  --bs-gutter-y: 1.5rem;
+}
+
+@media (min-width: 1200px) {
+  .row-fl {
+    --bs-gutter-x: 2.5rem; /* 40px exact Figma column gap */
+    --bs-gutter-y: 2.5rem;
+  }
+}
+
+/* Typography Scale
+   ========================================================================== */
+.fl-brand {
+  font-family: var(--fl-font-display);
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--fl-black);
+  letter-spacing: 0;
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.fl-brand:hover {
+  color: var(--fl-black);
+}
+
+.fl-brand .brand-dot {
+  color: var(--fl-brand-dot);
+}
+
+.fl-title-xl {
+  font-size: clamp(2.125rem, 1.45rem + 3.1vw, 4rem); /* 34px -> 64px */
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+  color: var(--fl-black);
+}
+
+.fl-title-lg {
+  font-size: clamp(1.75rem, 1.3rem + 2vw, 3rem); /* 28px -> 48px */
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: -0.04em;
+  color: var(--fl-black);
+}
+
+.fl-title-md {
+  font-size: clamp(1.5rem, 1.25rem + 1.1vw, 2.25rem); /* 24px -> 36px */
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+  color: var(--fl-black);
+}
+
+.fl-title-sm {
+  font-size: clamp(1.375rem, 1.2rem + 0.8vw, 2rem); /* 22px -> 32px */
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+  color: var(--fl-black);
+}
+
+.fl-text-body {
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.75; /* 28px */
+  color: var(--fl-text-muted);
+}
+
+/* Header & Navigation
+   ========================================================================== */
+.fl-header {
+  border-bottom: 1px solid var(--fl-border);
+  background-color: var(--fl-white);
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+}
+
+.fl-navbar {
+  padding-block: 1.5rem;
+}
+
+@media (min-width: 992px) {
+  .fl-navbar {
+    padding-block: 2.35rem; /* ~110px total header height per Figma */
+  }
+}
+
+.fl-nav-list {
+  gap: 1.25rem;
+}
+
+@media (min-width: 992px) {
+  .fl-nav-list {
+    gap: 2.5rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .fl-nav-list {
+    gap: 3.75rem; /* 60px spacing matching Figma nav items */
+  }
+}
+
+.fl-nav-link {
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--fl-black);
+  padding: 0.375rem 0;
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.fl-nav-link:hover {
+  color: var(--fl-brand-dot);
+}
+
+.fl-nav-link[aria-current="page"] {
+  font-weight: 600;
+}
+
+.fl-nav-link[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: -4px;
+  height: 2px;
+  border-radius: 2px;
+  background-color: var(--fl-brand-dot);
+}
+
+.fl-social-list {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+@media (min-width: 1200px) {
+  .fl-social-list {
+    gap: 2.25rem;
+  }
+}
+
+.fl-social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  min-height: 36px;
+  color: var(--fl-black);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.fl-social-link:hover {
+  color: var(--fl-brand-dot);
+  transform: translateY(-2px);
+}
+
+.navbar-toggler {
+  border: 1px solid var(--fl-border);
+  border-radius: 12px;
+  padding: 0.5rem 0.65rem;
+}
+
+.navbar-toggler:focus {
+  box-shadow: 0 0 0 3px rgba(255, 116, 38, 0.25);
+}
+
+/* Buttons
+   ========================================================================== */
+.btn-fl-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  background-color: var(--fl-black);
+  color: var(--fl-white);
+  border: 0;
+  border-radius: 16px;
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: -0.02em;
+  min-height: 60px;
+  padding-inline: 2.25rem;
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+}
+
+.btn-fl-dark:hover {
+  background-color: #222222;
+  color: var(--fl-white);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+}
+
+.btn-fl-dark:active {
+  transform: translateY(0);
+}
+
+.btn-fl-cyan {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--fl-cyan);
+  color: var(--fl-black);
+  border: 0;
+  border-radius: 16px;
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: -0.02em;
+  min-height: 60px;
+  padding-inline: 1.75rem;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+  cursor: pointer;
+}
+
+.btn-fl-cyan:hover {
+  background-color: #cfF4fc;
+  color: var(--fl-black);
+  transform: translateY(-2px);
+}
+
+/* Home Hero / Featured Recipe
+   ========================================================================== */
+.fl-hero-section {
+  position: relative;
+  padding-block: 2.5rem 3rem;
+}
+
+/* Side carousel peek strips from Figma (Rectangle 5 & Rectangle 6) */
+@media (min-width: 1420px) {
+  .fl-hero-section::before,
+  .fl-hero-section::after {
+    content: "";
+    position: absolute;
+    top: 60px;
+    width: 40px;
+    height: 600px;
+    background-color: var(--fl-cyan-soft);
+    pointer-events: none;
+  }
+  .fl-hero-section::before {
+    left: 0;
+    border-radius: 0 30px 30px 0;
+  }
+  .fl-hero-section::after {
+    right: 0;
+    border-radius: 30px 0 0 30px;
+  }
+}
+
+.fl-hero-card {
+  position: relative;
+  border-radius: 32px;
+  overflow: hidden;
+  background-color: var(--fl-cyan);
+}
+
+@media (min-width: 992px) {
+  .fl-hero-card {
+    border-radius: 50px;
+    min-height: 640px;
+    display: grid;
+    grid-template-columns: 620fr 660fr; /* Exact 620px / 660px Figma split */
+  }
+}
+
+.fl-hero-content {
+  padding: 2rem 1.5rem 3.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+@media (min-width: 768px) {
+  .fl-hero-content {
+    padding: 3.125rem 3.125rem 4rem;
+  }
+}
+
+@media (min-width: 992px) {
+  .fl-hero-content {
+    padding: 3.125rem; /* 50px exact Figma padding */
+  }
+}
+
+.fl-hot-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  background-color: var(--fl-white);
+  border-radius: 30px;
+  height: 45px;
+  padding-inline: 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--fl-black);
+  box-shadow: 10px 20px 40px rgba(41, 64, 70, 0.1);
+  width: fit-content;
+}
+
+.fl-meta-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.fl-meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  background-color: var(--fl-pill-bg);
+  border-radius: 30px;
+  height: 40px;
+  padding-inline: 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--fl-text-muted);
+}
+
+.fl-meta-pill svg,
+.fl-card-meta-item svg {
+  color: var(--fl-black);
+  flex-shrink: 0;
+}
+
+.fl-author-box {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.fl-author-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.fl-author-avatar--sm {
+  width: 40px;
+  height: 40px;
+}
+
+.fl-author-name {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--fl-black);
+  margin: 0;
+  line-height: 1.2;
+}
+
+.fl-author-date {
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--fl-text-muted);
+  margin: 0.35rem 0 0;
+  line-height: 1;
+}
+
+.fl-hero-media {
+  position: relative;
+  min-height: 320px;
+  background-color: #00182e;
+}
+
+.fl-hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* Handpicked Recipes Circular Stamp Badge */
+.fl-handpicked-badge {
+  position: relative;
+  width: 108px;
+  height: 108px;
+  margin: -54px 1.5rem -54px auto;
+  z-index: 5;
+  pointer-events: none;
+}
+
+@media (min-width: 992px) {
+  .fl-handpicked-badge {
+    position: absolute;
+    margin: 0;
+    width: 150px;
+    height: 150px;
+    left: calc(48.4375% - 50px); /* Exact x=570 on 1280px card */
+    right: auto;
+    top: 50px;
+  }
+}
+
+.fl-handpicked-badge__inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.fl-handpicked-badge__ring {
+  width: 100%;
+  height: 100%;
+  animation: fl-spin-slow 28s linear infinite;
+}
+
+.fl-handpicked-badge__thumb {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 34%;
+  height: 34%;
+  object-fit: contain;
+  transform: rotate(-12deg);
+}
+
+@keyframes fl-spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Categories Section
+   ========================================================================== */
+.fl-section {
+  padding-block: 4rem;
+}
+
+@media (min-width: 992px) {
+  .fl-section {
+    padding-block: 5rem;
+  }
+}
+
+.fl-category-card {
+  --cat-grad-end: rgba(0, 0, 0, 0.05);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 202px;
+  padding-bottom: 1.875rem;
+  text-align: center;
+  border: 0;
+  background: transparent;
+  width: 100%;
+  cursor: pointer;
+  transition: transform 0.25s ease;
+}
+
+.fl-category-card::before {
+  content: "";
+  position: absolute;
+  inset: 50px 0 0 0;
+  border-radius: 30px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, var(--cat-grad-end) 100%);
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+  z-index: 0;
+}
+
+.fl-category-card:hover {
+  transform: translateY(-6px);
+}
+
+.fl-category-card.is-active::before {
+  box-shadow: inset 0 0 0 2px var(--fl-black);
+}
+
+.fl-category-card--breakfast { --cat-grad-end: rgba(112, 130, 70, 0.12); }
+.fl-category-card--vegan     { --cat-grad-end: rgba(108, 198, 63, 0.12); }
+.fl-category-card--meat      { --cat-grad-end: rgba(204, 38, 27, 0.12); }
+.fl-category-card--dessert   { --cat-grad-end: rgba(240, 158, 0, 0.12); }
+.fl-category-card--lunch     { --cat-grad-end: rgba(0, 0, 0, 0.06); }
+.fl-category-card--chocolate { --cat-grad-end: rgba(0, 0, 0, 0.06); }
+
+.fl-category-icon-wrap {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 100px;
+  z-index: 1;
+}
+
+.fl-category-icon-shadow {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  filter: blur(14px);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.fl-category-icon {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+}
+
+.fl-category-title {
+  position: relative;
+  z-index: 1;
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--fl-black);
+  margin: 0;
+}
+
+/* Recipe Cards (Featured 400x434 Cyan Gradient & Compact 290x316 Clean)
+   ========================================================================== */
+.fl-recipe-card {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease;
+}
+
+.fl-recipe-card:hover {
+  transform: translateY(-4px);
+}
+
+.fl-recipe-card--featured {
+  padding: 1rem 1rem 2rem;
+  border-radius: 30px;
+  background: linear-gradient(180deg, rgba(231, 249, 253, 0) 0%, var(--fl-cyan-soft) 100%);
+}
+
+.fl-recipe-thumb-wrap {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  background-color: #f2f4f5;
+}
+
+.fl-recipe-card--featured .fl-recipe-thumb-wrap {
+  aspect-ratio: 368 / 250;
+}
+
+.fl-recipe-card--compact .fl-recipe-thumb-wrap {
+  aspect-ratio: 290 / 200;
+}
+
+.fl-recipe-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+  display: block;
+}
+
+.fl-recipe-card:hover .fl-recipe-thumb {
+  transform: scale(1.04);
+}
+
+/* Floating Heart Favorite Button */
+.fl-like-btn {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 3;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 0;
+  background-color: var(--fl-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--fl-heart-inactive);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  cursor: pointer;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.fl-like-btn:hover {
+  transform: scale(1.08);
+}
+
+.fl-like-btn[aria-pressed="true"] {
+  color: var(--fl-heart-active);
+}
+
+.fl-like-btn[aria-pressed="true"] svg {
+  filter: drop-shadow(0 5px 10px rgba(255, 99, 99, 0.25));
+}
+
+.fl-recipe-body {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  justify-content: space-between;
+}
+
+.fl-recipe-card--featured .fl-recipe-body {
+  padding: 1.5rem 0.5rem 0;
+}
+
+.fl-recipe-card--compact .fl-recipe-body {
+  padding: 1rem 0 0;
+}
+
+.fl-recipe-title {
+  margin: 0 0 1.25rem;
+  color: var(--fl-black);
+}
+
+.fl-recipe-card--featured .fl-recipe-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.33; /* 32px */
+  letter-spacing: -0.04em;
+}
+
+.fl-recipe-card--compact .fl-recipe-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.44; /* 26px */
+  letter-spacing: -0.04em;
+}
+
+.fl-recipe-title a {
+  color: inherit;
+  transition: color 0.2s ease;
+}
+
+.fl-recipe-title a:hover {
+  color: var(--fl-brand-dot);
+}
+
+.fl-card-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.fl-card-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--fl-text-muted);
+}
+
+/* Healthy Food Green Promotional Ad Card (400x434)
+   ========================================================================== */
+.fl-ad-card {
+  position: relative;
+  height: 100%;
+  min-height: 434px;
+  background:
+    radial-gradient(circle at 50% 56%, rgba(72, 148, 111, 0.55) 0%, rgba(58, 121, 91, 0) 68%),
+    linear-gradient(180deg, var(--fl-ad-start) 0%, var(--fl-ad-end) 100%);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2.5rem 1.25rem 2rem;
+  text-align: center;
+  color: var(--fl-white);
+}
+
+/* Subtle starburst rays mimicking Figma Star 1 */
+.fl-ad-card::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(255, 255, 255, 0.05) 0deg 8deg,
+    transparent 8deg 20deg
+  );
+  pointer-events: none;
+}
+
+.fl-ad-title {
+  position: relative;
+  z-index: 1;
+  font-family: var(--fl-font-display);
+  font-size: 1.5rem;
+  line-height: 1.25;
+  color: var(--fl-white);
+  max-width: 185px;
+  margin: 0;
+}
+
+.fl-ad-img {
+  position: relative;
+  z-index: 1;
+  width: 290px;
+  max-width: 88%;
+  height: auto;
+  margin-block: -0.5rem;
+  object-fit: contain;
+}
+
+.fl-ad-url {
+  position: relative;
+  z-index: 1;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: rgba(255, 255, 255, 0.65);
+  margin: 0;
+}
+
+/* Chef "Everyone can be a chef" Banner
+   ========================================================================== */
+.fl-chef-visual {
+  position: relative;
+  padding-top: 2rem;
+}
+
+.fl-chef-backdrop {
+  position: relative;
+  border-radius: 30px;
+  background: linear-gradient(180deg, rgba(231, 249, 253, 0) 0%, var(--fl-cyan-soft) 100%);
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  min-height: 400px;
+}
+
+@media (min-width: 992px) {
+  .fl-chef-backdrop {
+    min-height: 500px;
+    margin-left: 2.5rem;
+  }
+}
+
+.fl-chef-img {
+  position: relative;
+  z-index: 2;
+  max-height: 580px;
+  width: auto;
+  margin-top: -4.5rem;
+  display: block;
+}
+
+.fl-float-food {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  object-fit: contain;
+}
+
+.fl-float-food--meat   { width: 72px; top: 12%; left: 10%; }
+.fl-float-food--onion  { width: 48px; top: 13%; right: 24%; }
+.fl-float-food--vegan  { width: 72px; top: 26%; right: 4%; }
+.fl-float-food--tomato { width: 48px; bottom: 18%; left: 2%; }
+
+/* Instagram Section & Mock Post Cards
+   ========================================================================== */
+.fl-instagram-section {
+  background: linear-gradient(180deg, rgba(231, 249, 253, 0) 0%, var(--fl-cyan-soft) 100%);
+  padding-block: 5rem;
+}
+
+.fl-insta-card {
+  background-color: var(--fl-white);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.fl-insta-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid rgba(60, 60, 67, 0.08);
+}
+
+.fl-insta-user {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.fl-insta-avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.fl-insta-handle {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #262626;
+  line-height: 1.2;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.fl-insta-loc {
+  font-size: 0.65rem;
+  color: #262626;
+  line-height: 1.1;
+}
+
+.fl-insta-media {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+}
+
+.fl-insta-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.fl-insta-count {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  background-color: rgba(18, 18, 18, 0.72);
+  color: #f9f9f9;
+  font-size: 0.65rem;
+  font-weight: 500;
+  padding: 0.2rem 0.5rem;
+  border-radius: 10px;
+  line-height: 1;
+}
+
+.fl-insta-bottom {
+  padding: 0.65rem 0.75rem 0.75rem;
+  font-size: 0.72rem;
+  color: #262626;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  flex-grow: 1;
+}
+
+.fl-insta-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+
+.fl-insta-actions-left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.fl-insta-dots {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.fl-insta-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.15);
+}
+
+.fl-insta-dot.is-active {
+  background-color: #3897f0;
+}
+
+.fl-insta-likes {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.7rem;
+}
+
+.fl-insta-likes img {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.fl-insta-caption {
+  margin: 0;
+  line-height: 1.4;
+  font-size: 0.7rem;
+}
+
+.fl-insta-date {
+  font-size: 0.625rem;
+  color: rgba(0, 0, 0, 0.45);
+  margin-top: auto;
+}
+
+/* Newsletter Subscribe Card (Shared across all 5 pages)
+   ========================================================================== */
+.fl-subscribe-card {
+  position: relative;
+  background-color: var(--fl-cyan-soft);
+  border-radius: 36px;
+  padding: 3.5rem 1.5rem;
+  overflow: hidden;
+  text-align: center;
+}
+
+@media (min-width: 992px) {
+  .fl-subscribe-card {
+    border-radius: 60px;
+    padding: 5rem 2rem;
+    min-height: 442px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+.fl-subscribe-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 620px;
+  margin-inline: auto;
+}
+
+.fl-pill-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  background-color: var(--fl-white);
+  border-radius: 24px;
+  padding: 0.625rem;
+  max-width: 480px;
+  margin: 2.5rem auto 0;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+}
+
+@media (min-width: 576px) {
+  .fl-pill-form {
+    flex-direction: row;
+    align-items: center;
+    height: 80px;
+    padding: 10px 10px 10px 24px;
+  }
+}
+
+.fl-pill-form--search {
+  max-width: 700px;
+  border: 1px solid var(--fl-border);
+}
+
+.fl-pill-input {
+  border: 0;
+  background: transparent;
+  flex: 1;
+  font-size: 1rem; /* >= 16px prevents iOS zoom */
+  font-weight: 500;
+  color: var(--fl-black);
+  min-height: 48px;
+  padding-inline: 0.5rem;
+  width: 100%;
+}
+
+.fl-pill-input::placeholder {
+  color: var(--fl-text-subtle);
+  font-size: 0.875rem;
+}
+
+.fl-pill-input:focus {
+  outline: none;
+}
+
+.fl-pill-form:focus-within {
+  box-shadow: 0 0 0 3px rgba(255, 116, 38, 0.28);
+}
+
+.fl-pill-form .btn-fl-dark {
+  min-width: 160px;
+  width: 100%;
+}
+
+@media (min-width: 576px) {
+  .fl-pill-form .btn-fl-dark {
+    width: auto;
+  }
+}
+
+.fl-sub-decor {
+  display: none;
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@media (min-width: 992px) {
+  .fl-sub-decor {
+    display: block;
+  }
+  .fl-sub-decor--left {
+    width: 350px;
+    left: -45px;
+    bottom: -65px;
+    transform: rotate(30deg);
+  }
+  .fl-sub-decor--rucola {
+    width: 67px;
+    right: 280px;
+    bottom: 115px;
+    transform: rotate(-31.5deg);
+  }
+  .fl-sub-decor--right {
+    width: 330px;
+    right: -55px;
+    bottom: -85px;
+    filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.1));
+  }
+}
+
+/* Recipe Details Page Specifics
+   ========================================================================== */
+.fl-recipe-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem 2rem;
+}
+
+.fl-meta-stat {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-left: 2rem;
+  border-left: 1px solid var(--fl-border);
+}
+
+@media (max-width: 767.98px) {
+  .fl-meta-stat {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+.fl-meta-stat__label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fl-black);
+  margin: 0 0 0.35rem;
+  line-height: 1;
+}
+
+.fl-meta-stat__val {
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--fl-text-muted);
+  margin: 0;
+  line-height: 1;
+}
+
+.fl-action-circle-wrap {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.fl-action-circle {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background-color: var(--fl-cyan);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--fl-black);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.fl-action-circle-wrap:hover .fl-action-circle {
+  background-color: #cff4fc;
+  transform: translateY(-2px);
+}
+
+.fl-action-circle-label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fl-black);
+}
+
+.fl-video-card {
+  position: relative;
+  border-radius: 30px;
+  overflow: hidden;
+  aspect-ratio: 840 / 600;
+  background-color: #e9ecef;
+}
+
+.fl-video-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.fl-play-overlay-btn {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border: 0;
+  background-color: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(4px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #181945;
+  cursor: pointer;
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+@media (min-width: 992px) {
+  .fl-play-overlay-btn {
+    width: 120px;
+    height: 120px;
+  }
+}
+
+.fl-play-overlay-btn:hover {
+  transform: scale(1.08);
+  background-color: var(--fl-white);
+}
+
+.fl-nutrition-card {
+  background-color: var(--fl-cyan);
+  border-radius: 30px;
+  padding: 2rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.fl-nutrition-list {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0 2rem;
+}
+
+.fl-nutrition-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--fl-border);
+  font-size: 1.125rem;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+
+.fl-nutrition-row span:first-child {
+  color: var(--fl-text-muted);
+}
+
+.fl-nutrition-row span:last-child {
+  color: var(--fl-black);
+}
+
+/* Interactive Checklist (Ingredients & Cooking Directions) */
+.fl-checklist {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.fl-check-item {
+  border-bottom: 1px solid var(--fl-border);
+  padding-block: 1.75rem;
+}
+
+.fl-check-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+  cursor: pointer;
+  margin: 0;
+}
+
+.fl-check-input {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.fl-check-circle {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid #dbe2e5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+  color: transparent;
+}
+
+.fl-check-input:checked + .fl-check-circle {
+  background-color: var(--fl-black);
+  border-color: var(--fl-black);
+  color: var(--fl-white);
+}
+
+.fl-check-input:focus-visible + .fl-check-circle {
+  outline: 2px solid var(--fl-brand-dot);
+  outline-offset: 3px;
+}
+
+.fl-check-text {
+  font-size: 1.125rem;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--fl-black);
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.fl-check-input:checked ~ .fl-check-text {
+  color: var(--fl-text-muted);
+  text-decoration: line-through;
+}
+
+.fl-step-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--fl-black);
+  display: block;
+  margin-bottom: 1.25rem;
+}
+
+.fl-check-input:checked ~ .fl-step-content .fl-step-title {
+  color: var(--fl-text-muted);
+  text-decoration: line-through;
+}
+
+.fl-step-img {
+  border-radius: 20px;
+  width: 100%;
+  aspect-ratio: 792 / 400;
+  object-fit: cover;
+  margin-block: 1.75rem;
+  display: block;
+}
+
+/* Sidebar Mini Recipe Cards (Other Recipe / Tasty Recipes) */
+.fl-mini-recipe {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.fl-mini-recipe__thumb {
+  width: 150px;
+  height: 105px;
+  border-radius: 20px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+@media (min-width: 1200px) {
+  .fl-mini-recipe__thumb {
+    width: 180px;
+    height: 120px;
+  }
+}
+
+.fl-mini-recipe__title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.04em;
+  margin: 0 0 0.75rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.fl-mini-recipe__title a:hover {
+  color: var(--fl-brand-dot);
+}
+
+.fl-mini-recipe__by {
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--fl-text-muted);
+  margin: 0;
+}
+
+/* Blog List & Pagination
+   ========================================================================== */
+.fl-blog-row-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .fl-blog-row-card {
+    flex-direction: row;
+    align-items: center;
+    gap: 2.5rem;
+  }
+}
+
+.fl-blog-row-card__thumb-link {
+  flex-shrink: 0;
+  display: block;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .fl-blog-row-card__thumb-link {
+    width: 290px;
+  }
+}
+
+.fl-blog-row-card__thumb {
+  width: 100%;
+  aspect-ratio: 290 / 200;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.fl-blog-row-card:hover .fl-blog-row-card__thumb {
+  transform: scale(1.04);
+}
+
+.fl-blog-row-card__title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.04em;
+  margin: 0 0 0.85rem;
+}
+
+.fl-blog-row-card__title a:hover {
+  color: var(--fl-brand-dot);
+}
+
+.fl-blog-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.fl-blog-meta__divider {
+  width: 1px;
+  height: 40px;
+  background-color: var(--fl-border);
+}
+
+.fl-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+  margin: 4rem 0 0;
+}
+
+.fl-page-btn {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  border: 1px solid var(--fl-border);
+  background-color: var(--fl-white);
+  color: var(--fl-black);
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  cursor: pointer;
+}
+
+@media (min-width: 768px) {
+  .fl-page-btn {
+    width: 64px;
+    height: 64px;
+  }
+}
+
+.fl-page-btn:hover {
+  border-color: var(--fl-black);
+}
+
+.fl-page-btn[aria-current="page"] {
+  background-color: var(--fl-black);
+  border-color: var(--fl-black);
+  color: var(--fl-white);
+}
+
+/* Blog Post Article & Pull Quote
+   ========================================================================== */
+.fl-post-cover {
+  width: 100%;
+  aspect-ratio: 1280 / 600;
+  object-fit: cover;
+  border-radius: 30px;
+  display: block;
+}
+
+.fl-article-content h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.04em;
+  color: var(--fl-black);
+  margin: 2.75rem 0 1.25rem;
+}
+
+.fl-article-content h2:first-child {
+  margin-top: 0;
+}
+
+.fl-article-content p {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--fl-text-muted);
+  margin-bottom: 1.5rem;
+}
+
+.fl-blockquote {
+  margin-block: 3rem;
+  padding: 2.75rem 2rem;
+  border-top: 1px solid var(--fl-border);
+  border-bottom: 1px solid var(--fl-border);
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.05) 0%, rgba(0, 0, 0, 0) 100%);
+  font-size: clamp(1.375rem, 1.1rem + 1.3vw, 2.25rem);
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1.7;
+  letter-spacing: -0.04em;
+  color: var(--fl-black);
+}
+
+.fl-share-sticky {
+  position: sticky;
+  top: 7.5rem;
+  text-align: center;
+}
+
+.fl-share-heading {
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fl-black);
+  margin-bottom: 1.75rem;
+}
+
+.fl-share-vertical {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+@media (min-width: 992px) {
+  .fl-share-vertical {
+    flex-direction: column;
+    align-items: center;
+    gap: 2.25rem;
+  }
+}
+
+/* Contact Page Form & Validation (Modern Web Guidance :user-invalid)
+   ========================================================================== */
+.fl-contact-chef-box {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-top: 2.5rem;
+  height: 100%;
+}
+
+.fl-contact-chef-box::before {
+  content: "";
+  position: absolute;
+  inset: 2.5rem 0 0 0;
+  border-radius: 30px;
+  background: linear-gradient(180deg, rgba(231, 249, 253, 0) 0%, var(--fl-cyan-soft) 100%);
+  z-index: 0;
+}
+
+.fl-contact-chef-box img {
+  position: relative;
+  z-index: 1;
+  max-height: 472px;
+  width: auto;
+  display: block;
+}
+
+.fl-form-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fl-text-muted);
+  margin-bottom: 0.75rem;
+}
+
+.fl-form-control {
+  width: 100%;
+  min-height: 60px;
+  padding: 1rem 1.25rem;
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--fl-black);
+  background-color: var(--fl-white);
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  border-radius: 16px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.fl-form-control::placeholder {
+  color: var(--fl-text-muted);
+  opacity: 0.8;
+  font-size: 0.875rem;
+}
+
+.fl-form-control:focus {
+  outline: none;
+  border-color: var(--fl-black);
+  box-shadow: 0 0 0 3px rgba(255, 116, 38, 0.2);
+}
+
+textarea.fl-form-control {
+  min-height: 200px;
+  resize: vertical;
+}
+
+select.fl-form-control {
+  appearance: none;
+  padding-right: 3rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' viewBox='0 0 14 8' fill='none'%3E%3Cpath d='M1 1L7 7L13 1' stroke='%23000000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1.25rem center;
+  color: var(--fl-text-muted);
+}
+
+select.fl-form-control:valid {
+  color: var(--fl-black);
+}
+
+.fl-error-msg {
+  display: none;
+  color: var(--fl-error);
+  font-size: 0.825rem;
+  font-weight: 500;
+  margin-top: 0.4rem;
+}
+
+.fl-form-control:is(:user-invalid, .user-invalid-fallback) {
+  border-color: var(--fl-error);
+  background-color: var(--fl-error-bg);
+}
+
+.fl-form-control:is(:user-invalid, .user-invalid-fallback) + .fl-error-msg {
+  display: block;
+}
+
+.fl-pill-input:is(:user-invalid, .user-invalid-fallback) {
+  color: var(--fl-error);
+}
+
+.fl-form-status {
+  margin-top: 1rem;
+  padding: 0.85rem 1.25rem;
+  border-radius: 14px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.fl-form-status--success {
+  background-color: var(--fl-success-bg);
+  color: var(--fl-success);
+}
+
+.fl-form-status--error {
+  background-color: var(--fl-error-bg);
+  color: var(--fl-error);
+}
+
+/* Footer
+   ========================================================================== */
+.fl-footer {
+  padding-block: 3rem 2.5rem;
+}
+
+.fl-footer-top {
+  padding-bottom: 3rem;
+  border-bottom: 1px solid var(--fl-border);
+}
+
+.fl-footer-bottom {
+  padding-top: 2.5rem;
+  position: relative;
+}
+
+.fl-copyright {
+  font-size: 1.0625rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--fl-text-muted);
+  margin: 0;
+}
+
+.fl-copyright .footer-accent {
+  color: var(--fl-footer-accent);
+}
+
+/* Native Dialog Video Modal & Toast Notification
+   ========================================================================== */
+.fl-dialog {
+  border: 0;
+  border-radius: 24px;
+  padding: 0;
+  max-width: min(92dvw, 760px);
+  width: 100%;
+  background: var(--fl-white);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28);
+}
+
+.fl-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(3px);
+}
+
+.fl-toast-banner {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 2050;
+  background-color: var(--fl-black);
+  color: var(--fl-white);
+  padding: 0.85rem 1.25rem;
+  border-radius: 14px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.fl-toast-banner.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media print {
+  .fl-header,
+  .fl-subscribe-card,
+  .fl-action-circle-wrap,
+  .fl-ad-card,
+  .fl-footer .fl-social-list {
+    display: none !important;
+  }
+}
