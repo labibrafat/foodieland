@@ -408,11 +408,15 @@ img {
   padding-block: 2.5rem 2.5rem;
 }
 
+.fl-hero-stage {
+  position: relative;
+}
+
 .fl-hero-controls {
   position: absolute;
   inset-inline: max(0.5rem, calc((100% - 1344px) / 2));
   top: 50%;
-  transform: translateY(-70%);
+  transform: translateY(-50%);
   display: flex;
   justify-content: space-between;
   pointer-events: none;

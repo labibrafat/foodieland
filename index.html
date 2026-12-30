@@ -7,7 +7,7 @@
   <meta name="description" content="Explore handpicked recipes, cooking tips, and step-by-step culinary guides on Foodieland. Everyone can be a chef in their own kitchen.">
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=2">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -99,20 +99,21 @@
 
   <main id="main-content">
     <section class="fl-hero-section fl-hero-carousel" aria-roledescription="carousel" aria-label="Featured recipes">
-      <div class="fl-hero-controls">
-        <button type="button" class="fl-hero-nav fl-hero-nav--prev" data-direction="previous" aria-label="Previous recipe">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="15 18 9 12 15 6"></polyline>
-          </svg>
-        </button>
-        <button type="button" class="fl-hero-nav fl-hero-nav--next" data-direction="next" aria-label="Next recipe">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="9 18 15 12 9 6"></polyline>
-          </svg>
-        </button>
-      </div>
+      <div class="fl-hero-stage">
+        <div class="fl-hero-controls">
+          <button type="button" class="fl-hero-nav fl-hero-nav--prev" data-direction="previous" aria-label="Previous recipe">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+          <button type="button" class="fl-hero-nav fl-hero-nav--next" data-direction="next" aria-label="Next recipe">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
 
-      <div class="fl-hero-track" tabindex="0" role="group" aria-label="Featured recipe slides">
+        <div class="fl-hero-track" tabindex="0" role="group" aria-label="Featured recipe slides">
         <article class="fl-hero-card" role="group" aria-roledescription="slide" aria-label="1 of 4" data-marker-name="Go to slide 1: Spicy delicious chicken wings">
           <div class="fl-hero-content">
             <div>
@@ -389,6 +390,7 @@
             >
           </div>
         </article>
+        </div>
       </div>
 
       <p class="visually-hidden" role="status" aria-live="polite" data-carousel-status></p>
@@ -1264,6 +1266,6 @@
   </footer>
 
   <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/main.js?v=2"></script>
 </body>
 </html>
